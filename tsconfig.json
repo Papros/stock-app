@@ -13,7 +13,16 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "@environment": ["./src/environments/environment.ts"],
+      "@core/*": ["./src/app/core/*"],
+      "@stock-app/dashboard": ["./src/app/features/dashboard/dashboard.component.ts"],
+      "@shared/*": ["./src/app/shared/*"],
+      "@shared/components/pie-chart": [
+        "./src/app/shared/components/pie-chart/pie-chart.component.ts"
+      ]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
