@@ -1,1 +1,19 @@
-TABELA
+<p-table [value]="stocks()" stripedRows [scrollable]="true" scrollHeight="flex">
+  <ng-template #header>
+    <tr>
+      <th class="text-left">Nazwa firmy</th>
+      <th class="text-right">Ilość akcji</th>
+      <th class="text-right">Wartość brutto</th>
+      <th class="text-right">Wartość NETTO</th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-product>
+    <tr>
+      <td class="text-left">{{ product.name }}</td>
+      <td class="text-right">{{ product.shares | number: '1.0-0' }}</td>
+      <!-- Miało nie być ceny netto, ale get_data zwraca obie, a ws tylko netto - są wieć pipe grossCalc i  netCalc -->
+      <td class="text-right">{{ product.price_net | grossCalc: 0.23 | number: '1.2-2' }}</td>
+      <td class="text-right">{{ product.price_net | number: '1.2-2' }}</td>
+    </tr>
+  </ng-template>
+</p-table>

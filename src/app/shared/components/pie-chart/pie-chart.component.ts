@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, input, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  computed,
+  inject,
+  input,
+  Input,
+  OnInit,
+} from '@angular/core';
+import { ChartModule } from 'primeng/chart';
 
 export interface PieChartSlice {
   label: string;
@@ -7,12 +17,34 @@ export interface PieChartSlice {
 
 @Component({
   selector: 'app-pie-chart',
-  imports: [],
+  imports: [ChartModule],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pie-chart.component.html',
   styleUrl: './pie-chart.component.scss',
 })
 export class PieChart {
-  chartData = input<PieChartSlice[]>([]);
+  data = input<PieChartSlice[]>([]);
+
+  readonly chartData = computed(() => ({
+    labels: this.data().map((x) => x.label),
+    datasets: [
+      {
+        data: this.data().map((x) => x.value),
+      },
+    ],
+  }));
+
+  options = {
+    animation: {
+      duration: 10,
+    },
+    plugins: {
+      legend: {
+        labels: {
+          usePointStyle: true,
+        },
+      },
+    },
+  };
 }

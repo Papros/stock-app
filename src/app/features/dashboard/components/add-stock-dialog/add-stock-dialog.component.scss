@@ -1,0 +1,14 @@
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  &__row {
+    flex: 1;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

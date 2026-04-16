@@ -1,0 +1,17 @@
+:host ::ng-deep p-table {
+  overflow: hidden;
+}
+
+:host {
+  overflow: hidden;
+  width: 100%;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

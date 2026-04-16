@@ -1,0 +1,14 @@
+<form [formGroup]="form" class="dialog-form">
+  <div class="dialog-form__row">
+    <label for="name">Nazwa firmy</label>
+    <input pInputText id="name" formControlName="name" autocomplete="off" />
+  </div>
+  <div class="dialog-form__row">
+    <label for="shares">ilość akcji</label>
+    <p-inputNumber inputId="shares" formControlName="shares" />
+  </div>
+  <div class="dialog-form__row">
+    <p-button label="Anuluj" severity="secondary" (click)="onCancel()" />
+    <p-button label="Wyślij" (click)="onSave()" [disabled]="form.invalid" />
+  </div>
+</form>

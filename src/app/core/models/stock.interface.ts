@@ -7,7 +7,7 @@ export interface StockItem {
 }
 
 export interface WsMessage<T> {
-  type: string;
+  type: 'price_update' | 'error';
   data: T[];
 }
 

@@ -1,13 +1,29 @@
 <div class="dashboard">
   <div class="dashboard__header">
     <span>PORTFEL</span>
-    <button>Zapisz</button>
+    <p-button [loading]="isDialogBusy()" (click)="showDialog()" label="Dodaj" />
   </div>
 
   <div class="dashboard__body">
-    <app-stock-table></app-stock-table>
-    <app-pie-chart></app-pie-chart>
+    <p-card>
+      <app-stock-table [stocks]="stocks()"></app-stock-table>
+    </p-card>
+
+    <p-card>
+      <app-pie-chart [data]="chartData()"></app-pie-chart>
+    </p-card>
   </div>
 </div>
 
-<app-add-stock-dialog></app-add-stock-dialog>
+<p-dialog
+  [(visible)]="isDialogVisible"
+  header="Dodaj akcje"
+  [modal]="true"
+  [style]="{ width: '25rem' }"
+  [appendTo]="'body'"
+>
+  <app-add-stock-dialog
+    (submit)="onStockAdded($event)"
+    (cancel)="isDialogVisible.set(false)"
+  ></app-add-stock-dialog>
+</p-dialog>

@@ -1,23 +1,29 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { StockItem } from '../models/stock.interface';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Injectable({ providedIn: 'root' })
-export class StockStateService<T> {
-  private readonly stocks$ = new BehaviorSubject<StockItem[]>([]);
-  readonly stocks = this.stocks$.asObservable();
+export class StockStateService {
+  private readonly _stocks$ = new BehaviorSubject<StockItem[]>([]);
+  readonly stocks$ = this._stocks$.asObservable();
+
+  readonly stocks = toSignal(this._stocks$, { initialValue: [] });
 
   setStocks(data: StockItem[]) {
-    this.stocks$.next(data);
+    this._stocks$.next(data);
   }
 
   applyUpdate(update: StockItem[]) {
-    console.log('stocks state: ', this.stocks$.getValue());
-    const current = this.stocks$.getValue() ?? [];
+    const current = this._stocks$.getValue();
+    const currentIds = new Set(current.map((s) => s.id));
+
     const merged = current.map((s) => {
       const updated = update.find((u) => u.id === s.id);
       return updated ? { ...s, ...updated } : s;
     });
-    this.stocks$.next(merged);
+
+    const newItems = update.filter((u) => !currentIds.has(u.id));
+    this._stocks$.next([...merged, ...newItems]);
   }
 }
