@@ -11,6 +11,8 @@ export interface WsMessage<T> {
   data: T[];
 }
 
+export type WsState = 'connecting' | 'connected' | 'disconnected' | 'error';
+
 export interface ApiResponse<T> {
   success: boolean;
   data?: T;

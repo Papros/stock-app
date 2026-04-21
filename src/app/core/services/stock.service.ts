@@ -14,6 +14,10 @@ export class StockService {
     return this.http.get<ApiResponse<StockItem[]>>(`${this.apiUrl}/get_data`);
   }
 
+  getStocks_error(): Observable<ApiResponse<StockItem[]>> {
+    return this.http.get<ApiResponse<StockItem[]>>(`${this.apiUrl}/get_data_2`);
+  }
+
   saveStock(data: { name: string; shares: number }): Observable<ApiResponse<StockItem>> {
     return this.http.post<ApiResponse<StockItem>>(`${this.apiUrl}/save_data`, data);
   }
