@@ -1,7 +1,22 @@
 <div class="dashboard">
   <div class="dashboard__header">
     <span>PORTFEL</span>
-    <p-button [loading]="isDialogBusy()" (click)="showDialog()" label="Dodaj" />
+    <div class="dashboard__header__actions">
+      <p-button [loading]="isDialogBusy()" (click)="showDialog()" label="Dodaj" />
+      
+      <p-button
+        [label]="wsService.state() === 'connected' ? 'Rozłącz' : 'Połącz'"
+        [severity]="wsService.state() === 'error' ? 'danger' : 'secondary'"
+        (onClick)="toggleWS()" > 
+      </p-button>
+
+      <p-tag
+        [value]="wsService.state()"
+        [pTooltip]="wsService.state() === 'connected' ? `Last update: ${ (wsService.lastMessage() | date:'HH:mm:ss') ?? '--' }` : wsService.state()"
+        tooltipPosition="bottom"
+        [severity]="wsService.state() === 'connected' ? 'success' : wsService.state() === 'error' ? 'danger' : 'warn'" />
+      
+    </div>
   </div>
 
   <div class="dashboard__body">
